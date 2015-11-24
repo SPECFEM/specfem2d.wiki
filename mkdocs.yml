@@ -1,0 +1,41 @@
+#
+# readthedocs - user manual documentation for SPECFEM2D
+#
+# see: http://specfem2d.readthedocs.org/
+#
+
+site_name: SPECFEM2D
+site_url: https://geodynamics.org/cig/software/specfem2d/
+site_description: Documentation for SPECFEM2D
+
+repo_url: https://github.com/geodynamics/specfem2d
+copyright: Copyright &copy; <a href="https://github.com/geodynamics/specfem2d">SPECFEM2D</a>
+
+# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
+# but bootstrap would be nicer...
+theme: readthedocs
+#theme: bootstrap
+
+docs_dir: ./USER_MANUAL
+site_dir: ./site
+
+strict: true
+
+
+pages:
+- [index.md, 'Home']
+- [01_introduction.md, 'User manual', '01 Introduction']
+- [02_getting_started.md, 'User manual', '02 Getting Started']
+- [03_mesh_generation.md, 'User manual', '03 Mesh Generation']
+- [04_running_the_solver.md, 'User manual', '04 Running The Solver']
+- [05_adjoint_simulations.md, 'User manual', '05 Adjoint Simulations']
+- [06_doing_tomography.md, 'User manual', '06 Doing Tomography']
+- [07_oil_and_gas_industry_simulations.md, 'User manual', '07 Oil And Gas Industry Simulations']
+- [08_informations_for_developers.md, 'User manual', '08 Informations For Developers']
+- [A_troubleshooting.md, 'Appendix', 'A Troubleshooting']
+- [B_license.md, 'Appendix', 'B License']
+- [authors.md, 'About', 'Authors']
+- [copyright_and_version.md, 'About', 'Copyright And Version']
+- [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
+- [sponsors.md, 'About', 'Sponsors']
+
