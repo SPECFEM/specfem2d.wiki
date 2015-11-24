@@ -1,9 +1,9 @@
 **Table of Contents**
 
--   [[cha:License]License](#chalicenselicense)
+-   [License](#license)
 
-[cha:License]License
-====================
+License
+=======
 
 CeCILL FREE SOFTWARE LICENSE AGREEMENT
 

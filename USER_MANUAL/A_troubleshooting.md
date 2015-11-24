@@ -1,11 +1,11 @@
 **Table of Contents**
 
--   [[cha:Troubleshooting]Troubleshooting](#chatroubleshootingtroubleshooting)
+-   [Troubleshooting](#troubleshooting)
     -   [FAQ](#faq)
         -   [Regarding the structure of some of the database files](#regarding-the-structure-of-some-of-the-database-files)
 
-[cha:Troubleshooting]Troubleshooting
-====================================
+Troubleshooting
+===============
 
 FAQ
 ---

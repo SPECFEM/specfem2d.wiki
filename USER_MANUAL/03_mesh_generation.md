@@ -93,11 +93,11 @@ For instance, if you want to fill the two circles with two different materials, 
 
 and, consequently, you will have to define a new medium numbered `3` in the `Par_file`.
 
-![Geometry and mesh of the two circle model generated with Gmsh[fig:Gmsh-example]](figures/Gmsh_geo)
-<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh[fig:Gmsh-example]</span></div>
+![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_geo)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span></span></div>
 
-![Geometry and mesh of the two circle model generated with Gmsh[fig:Gmsh-example]](figures/Gmsh_Msh)
-<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh[fig:Gmsh-example]</span></div>
+![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_Msh)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span></span></div>
 
 Then, a 2D mesh can be created and saved after selecting the appropriate options in Gmsh : `All quads` in `Subdivision algorithm` and `1` or `2` in `Element order` whether you want a 4 or 9 node mesh. This operation will generate a `SqrCirc.msh` file which must be processed to get all the files required by SPECFEM2D when using an external mesh (see previous section). This is done by running a python script called `LibGmsh2Specfem.py`, located in directory `utils/Gmsh`:
 

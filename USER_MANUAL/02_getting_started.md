@@ -1,11 +1,11 @@
 **Table of Contents**
 
--   [[cha:Getting-Started]Getting Started](#chagetting-startedgetting-started)
+-   [Getting Started](#getting-started)
     -   [Visualizing the subroutine calling tree of the source code](#visualizing-the-subroutine-calling-tree-of-the-source-code)
     -   [Becoming a developer of the code, or making small modifications in the source code](#becoming-a-developer-of-the-code-or-making-small-modifications-in-the-source-code)
 
-[cha:Getting-Started]Getting Started
-====================================
+Getting Started
+===============
 
 To download the SPECFEM2D software package, type this:
 
