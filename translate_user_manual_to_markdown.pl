@@ -493,7 +493,7 @@ if ( $format =~ /markdown/ ){
     # globe
     #print FILE "![SPECFEM3D_GLOBE](figures/specfem3d_globe.png 'SPECFEM3D_GLOBE screenshot')\n";
     # 2d
-    print FILE "![SPECFEM2D](figures/specfem2D.jpg 'SPECFEM2D screenshot')\n";
+    print FILE "![SPECFEM2D](figures/specfem2d.jpg 'SPECFEM2D screenshot')\n";
   }
   # table of contents
   print FILE "\n**Table of Contents**\n\n";

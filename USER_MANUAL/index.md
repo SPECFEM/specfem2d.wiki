@@ -7,7 +7,7 @@ User Manual
 > For the current PDF version see: [manual_SPECFEM2D.pdf](https://github.com/geodynamics/specfem2d/raw/devel/doc/USER_MANUAL/manual_SPECFEM2D.pdf)
 >
 
-![SPECFEM2D](figures/specfem2D.jpg 'SPECFEM2D screenshot')
+![SPECFEM2D](figures/specfem2d.jpg 'SPECFEM2D screenshot')
 
 **Table of Contents**
 
