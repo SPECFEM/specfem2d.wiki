@@ -513,7 +513,7 @@ if ( $format =~ /markdown/ ){
     print FILE "#\n";
     print FILE "# readthedocs - user manual documentation for SPECFEM3D_Cartesian\n";
     print FILE "#\n";
-    print FILE "# see: http://specfem3d.readthedocs.org/\n";
+    print FILE "# see: http://specfem3d.readthedocs.io/\n";
     print FILE "#\n";
     print FILE "\n";
     print FILE "site_name: SPECFEM3D_Cartesian\n";
@@ -540,7 +540,7 @@ if ( $format =~ /markdown/ ){
     print FILE "#\n";
     print FILE "# readthedocs - user manual documentation for SPECFEM2D\n";
     print FILE "#\n";
-    print FILE "# see: http://specfem2d.readthedocs.org/\n";
+    print FILE "# see: http://specfem2d.readthedocs.io/\n";
     print FILE "#\n";
     print FILE "\n";
     print FILE "site_name: SPECFEM2D\n";

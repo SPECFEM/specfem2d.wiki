@@ -9,6 +9,8 @@
     -   [Coupled simulations](#coupled-simulations)
     -   [How to choose the time step](#how-to-choose-the-time-step)
     -   [How to set plane waves as initial conditions](#how-to-set-plane-waves-as-initial-conditions)
+    -   [Note on the viscoelastic model used](#note-on-the-viscoelastic-model-used)
+    -   [Note on viscoelasticity in the 2D plane strain approximation](#note-on-viscoelasticity-in-the-2d-plane-strain-approximation)
 
 Running the Solver xspecfem2D
 =============================
@@ -125,7 +127,7 @@ To go from strike / dip / slip to CMTSOLUTION moment-tensor format using the cla
 `./utils/CMTSOLUTION_to_AkiRichards.c`
 
 but then it is another story to make a good 2D approximation of that, because in plain-strain P-SV what you get is the equivalent of a line source in the third direction (orthogonal to the plane) rather than a 3D point source For more details on this see e.g. Section 7.3 “Two-dimensional point sources” of the book of Pilant (1979). That book being hard to find, we scanned the related pages in file
-`discussion_of_2D_sources_and_approximations_from_Pilant_1979.pdf` in the same directory as this users manual. Another very useful reference addressing that is D. V. Helmberger and Vidale (1988) and its recent extension (Li et al. 2014).
+`discussion_of_2D_sources_and_approximations_from_Pilant_1979.pdf` in the same directory as this users manual. Another very useful reference addressing that is Helmberger and Vidale (1988) and its recent extension (Li et al. 2014).
 
 factor  
 amplification factor
@@ -150,7 +152,7 @@ A useful Python script called `SEM_save_dir.py`, written by Paul Cristini from L
 How to run anisotropic wave simulations
 ---------------------------------------
 
-Following J. M. Carcione, Kosloff, and Kosloff (1988), we use the classical reduced Voigt notation to represent symmetric tensors (Helbig 1994; José M. Carcione 2007):
+Following J. M. Carcione, Kosloff, and Kosloff (1988a), we use the classical reduced Voigt notation to represent symmetric tensors (Helbig 1994; Carcione 2007):
 
 > The constitutive relation of a heterogeneous anisotropic and elastic solid is expressed by the generalized Hooke’s law, which can be written as \[\sigma_{ij} = c_{ijkl} \varepsilon_{kl}, \qquad i, j, k = 1, \dots, 3,\] where \(t\) is the time, \(\mathbf{x}\) is the position vector, \(\sigma_{ij}(\mathbf{x}, t)\) and \(\varepsilon_{ij}(\mathbf{x}, t)\) are the Cartesian components of the stress and strain tensors respectively, and \(c_{ijkl}(\mathbf{x})\) are the components of a fourth-order tensor called the elasticites of the medium. The Einstein convention for repeated indices is used.
 >
@@ -321,6 +323,20 @@ To simulate propagation of incoming plane waves in the simulation domain, initia
 
 -   `angleforce` can be negative to indicate a plane wave incident from the right (instead of the left)
 
+Note on the viscoelastic model used
+-----------------------------------
+
+The model used is a constant \(Q\), thus with no dependence on frequency (\(Q(f)\) = constant). See e.g. Blanc et al. (2016).
+
+However in practice for technical reasons it is approximated based on the sum of different Generalized Zener body mechanisms and thus the code outputs the band in which the approximation is very good, outside of that range it can be less accurate. The logarithmic center of that frequency band is the `f0` parameter defined (in Hz) in input file `DATA/SOURCE`.
+
+Note on viscoelasticity in the 2D plane strain approximation
+------------------------------------------------------------
+
+In 2D plane strain, one spatial dimension is much greater than the others (see for example: http://www.engineering.ucsb.edu/ hpscicom/projects/stress/introge.pdf) and thus \(\kappa = \lambda + \mu\) in 2D plane strain (instead of \(\kappa = \lambda + \frac{2}{3} \mu\) in 3D). See for example J. M. Carcione, Kosloff, and Kosloff (1988b) equation (A9), and equation 6 in http://cherrypit.princeton.edu/papers/paper-99.pdf.
+
+In 2D axisymmetric I think the 2/3 coefficient is OK, but it would be worth doublechecking.
+
 References
 ----------
 
@@ -330,7 +346,11 @@ Berg, P., F. If, P. Nielsen, and O. Skovegaard. 1994. “Analytic Reference Solu
 
 Berland, J., C. Bogey, and C. Bailly. 2006. “Low-Dissipation and Low-Dispersion Fourth-Order Runge-Kutta Algorithm.” *Computers and Fluids* 35: 1459–63.
 
-Carcione, J. M., D. Kosloff, and R. Kosloff. 1988. “Wave Propagation Simulation in an Elastic Anisotropic (Transversely Isotropic) Solid.” *Q. J. Mech. Appl. Math.* 41 (3): 319–45.
+Blanc, Émilie, Dimitri Komatitsch, Emmanuel Chaljub, Bruno Lombard, and Zhinan Xie. 2016. “Highly Accurate Stability-Preserving Optimization of the Zener Viscoelastic Model, with Application to Wave Propagation in the Presence of Strong Attenuation.” *Geophys. J. Int.* 205 (1): 427–39. doi:[10.1093/gji/ggw024](http://dx.doi.org/10.1093/gji/ggw024).
+
+Carcione, J. M., D. Kosloff, and R. Kosloff. 1988a. “Wave Propagation Simulation in an Elastic Anisotropic (Transversely Isotropic) Solid.” *Q. J. Mech. Appl. Math.* 41 (3): 319–45.
+
+———. 1988b. “Wave Propagation Simulation in a Linear Viscoelastic Medium.” *Geophys. J. Int.* 95: 597–611.
 
 Carcione, José M. 2007. *Wave Fields in Real Media: Theory and Numerical Simulation of Wave Propagation in Anisotropic, Anelastic, Porous and Electromagnetic Media*. Second. Amsterdam, The Netherlands: Elsevier Science.
 

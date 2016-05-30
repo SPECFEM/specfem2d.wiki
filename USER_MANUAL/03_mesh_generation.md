@@ -2,7 +2,9 @@
 
 -   [Mesh Generation](#mesh-generation)
     -   [How to use SPECFEM2D](#how-to-use-specfem2d)
-    -   [How to use CUBIT/TRELIS or Gmsh to generate an external mesh](#how-to-use-cubittrelis-or-gmsh-to-generate-an-external-mesh)
+    -   [How to use Gmsh to generate an external mesh](#how-to-use-gmsh-to-generate-an-external-mesh)
+    -   [How to use Cubit/Trelis to generate an external mesh](#how-to-use-cubittrelis-to-generate-an-external-mesh)
+    -   [Notes about absorbing PMLs](#notes-about-absorbing-pmls)
     -   [Controlling the quality of an external mesh](#controlling-the-quality-of-an-external-mesh)
     -   [Controlling how the mesh samples the wave field](#controlling-how-the-mesh-samples-the-wave-field)
 
@@ -64,8 +66,8 @@ Regarding mesh point numbering in the files created by the mesher, we use the cl
 
 the local coordinate system being \(\xi\) and \(\eta\) (`xi` and `eta`). Note that this convention is used to describe the geometry only. In the solver the wave field is then described based on high-order Lagrange interpolants at Gauss-Lobatto-Legendre points, as is classical in spectral-element methods.
 
-How to use CUBIT/TRELIS or Gmsh to generate an external mesh
-------------------------------------------------------------
+How to use Gmsh to generate an external mesh
+--------------------------------------------
 
 Gmsh[1] is a 3D finite element grid generator which can be used for the generation of quadrangle and hexahedral meshes. It is therefore a good candidate for generating meshes which can be processed by SPECFEM2D. Only two modules of Gmsh are of interest for the SPECFEM2D users : the geometry and the mesh modules. An example is given in directory `EXAMPLES/Gmsh_example` which illustrates the generation of an external mesh using these two modules. The model that is considered consists of a homogeneous square containing two circles filled with a different material.
 
@@ -117,6 +119,30 @@ Where the options `-t`, `-b`,` -r` and `-l` represent the different sides of the
 
 In addition, four files like `free_surface_file` corresponding to the sides of the model are generated.
 
+How to use Cubit/Trelis to generate an external mesh
+----------------------------------------------------
+
+Trelis (that was known as Cubit)[2] is a 2D/3D finite element grid generator distributed by Csimsoft which can be used for the generation of quadrangle and hexahedral meshes. Trelis has a convenient interface with Python (module cubit) which allows to create meshes from Python scripts. To get started with Cubit/Trelis we recommend you the step-by-step tutorials available at: http://www.csimsoft.com/tutorials.jsp Many powerful graphical tools are available, and very useful, but we will focus here on the command line functionalities and especially the Python interface which is the real force of Cubit/Trelis. To get started we recommend to the inpatients to open Cubit/Trelis and to click on the following symbol: ![image](figures/play_journal_file).<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div>. Then select the files of type Python Files (\*.py) and play the following script:
+
+        utils/cubit2specfem2d/simplest2DexampleWithPmls.py
+
+In the case you want to perform an axisymmetric simulation, we recommend you rather to play:
+
+        utils/cubit2specfem2d/simpleAxisym2dMesh.py
+
+It will create a simple mesh with PMLs. Then re-click on ![image](figures/play_journal_file) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> and play:
+
+        utils/cubit2specfem2d/cubit2specfem2d.py
+
+This script will create (in current directory) all the mesh files necessary for a SPECFEM2D simulation. Another commented examples are available: `EXAMPLES/TODOpaper`, `EXAMPLES/TODOnonDestructiveTesting`. Read carefully the comments in these scripts, they are helpful. Another way to use Python together with Cubit/Trelis is to use the script tab. This tab is a real Python terminal that can be used to pass command line python instruction to cubit through the cubit module. In the case of the Script tab is not visible in the command line panel (at the bottom of the screen) do:
+
+        Tools -> Options... -> Layout -> Cubit Layout -> Show script tab
+
+This tab will allow you to play the scripts one line after another directly in Cubit/Trelis. With this you should be able to understand how to create meshes and export them under SPECFEM2D format.
+
+Notes about absorbing PMLs
+--------------------------
+
 If you use CPML, an additional file listing the CPML elements is needed. Its first line is the total number of CPML elements, and then a list of all the CPML elements, one per line. The format of these lines is: in the first column the CPML element number, and in the second column a flag as follows:
 
 |:---------:|:------------------------------------------------------------------------|
@@ -130,7 +156,7 @@ If you use CPML, an additional file listing the CPML elements is needed. Its fir
 
 In order to see how to add PML layers to a mesh / model created with an external mesher such as ‘Gmsh’, see the examples in directory `EXAMPLES/CPML_absorbing_layers`.
 
-If you use PML, the mesh elements that belong to the PML layers can be acoustic or elastic, but not viscoelastic nor poroelastic. Then, when defining your model, you should define these absorbing elements as either acoustic or elastic. In you forget to do that, the code will fix the problem by automatically converting the viscoelastic or poroelastic PML elements to elastic. This means that strictly speaking the PML layer will not be perfectly matched any more, since the physical model will change from viscoelastic or poroelastic to elastic at the entrance of the PML, but in practice this is sufficient and produces only tiny / negligible spurious reflections.
+If you use PML, the mesh elements that belong to the PML layers can be acoustic or elastic, but not viscoelastic nor poroelastic. Then, when defining your model, you should define these absorbing elements as either acoustic or elastic. If you forget to do that, the code will fix the problem by automatically converting the viscoelastic or poroelastic PML elements to elastic. This means that strictly speaking the PML layer will not be perfectly matched any more, since the physical model will change from viscoelastic or poroelastic to elastic at the entrance of the PML, but in practice this is sufficient and produces only tiny / negligible spurious reflections.
 
 If you use PML and an external mesh (created using an external meshing tool such as Gmsh, CUBIT/TRELIS or similar), try to have elements inside the PML as regular as possible, i.e. ideally non-deformed rectangles obtained by ‘extrusion’ of the edge mesh elements meshing the outer edges of the computational domain without PML; by doing so, the PMLs obtained will be far more stable in time (PML being weakly unstable from a mathematical point of view, very deformed mesh elements inside the PMLs can trigger instabilities much more quickly).
 
@@ -185,6 +211,8 @@ and also check the following histogram printed on the screen or in the output fi
 If you see that you have a significant number of mesh elements below the threshold indicated, then your simulations will not be accurate and you should create a denser mesh. Conversely, if you have a significant number of mesh elements above the threshold indicated, the mesh your created is too dense, it will be extremely accurate but the simulations will be slow; using a coarser mesh would be sufficient and would lead to faster simulations.
 
 [1] freely available at the following address : http://www.geuz.org/gmsh/
+
+[2] available at http://www.csimsoft.com/
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
