@@ -14,7 +14,7 @@ Mesh Generation
 How to use SPECFEM2D
 --------------------
 
-![Schematic workflow for a SPECFEM2D simulation. The executable `xmeshfem2D` creates the GLL mesh points and assigns specific model parameters. The executable `xspecfem2D` solves the seismic wave propagation.<span data-label="fig:workflow.databases"></span>](figures/workflow)
+![Schematic workflow for a SPECFEM2D simulation. The executable `xmeshfem2D` creates the GLL mesh points and assigns specific model parameters. The executable `xspecfem2D` solves the seismic wave propagation.<span data-label="fig:workflow.databases"></span>](figures/workflow.pdf)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Schematic workflow for a SPECFEM2D simulation. The executable `xmeshfem2D` creates the GLL mesh points and assigns specific model parameters. The executable `xspecfem2D` solves the seismic wave propagation.<span data-label="fig:workflow.databases"></span></span></div>
 
 To run the mesher, please follow these steps:
@@ -95,10 +95,10 @@ For instance, if you want to fill the two circles with two different materials, 
 
 and, consequently, you will have to define a new medium numbered `3` in the `Par_file`.
 
-![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_geo)
+![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_geo.pdf)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span></span></div>
 
-![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_Msh)
+![Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span>](figures/Gmsh_Msh.pdf)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Geometry and mesh of the two circle model generated with Gmsh<span data-label="fig:Gmsh-example"></span></span></div>
 
 Then, a 2D mesh can be created and saved after selecting the appropriate options in Gmsh : `All quads` in `Subdivision algorithm` and `1` or `2` in `Element order` whether you want a 4 or 9 node mesh. This operation will generate a `SqrCirc.msh` file which must be processed to get all the files required by SPECFEM2D when using an external mesh (see previous section). This is done by running a python script called `LibGmsh2Specfem.py`, located in directory `utils/Gmsh`:
@@ -122,7 +122,7 @@ In addition, four files like `free_surface_file` corresponding to the sides of t
 How to use Cubit/Trelis to generate an external mesh
 ----------------------------------------------------
 
-Trelis (that was known as Cubit)[2] is a 2D/3D finite element grid generator distributed by Csimsoft which can be used for the generation of quadrangle and hexahedral meshes. Trelis has a convenient interface with Python (module cubit) which allows to create meshes from Python scripts. To get started with Cubit/Trelis we recommend you the step-by-step tutorials available at: http://www.csimsoft.com/tutorials.jsp Many powerful graphical tools are available, and very useful, but we will focus here on the command line functionalities and especially the Python interface which is the real force of Cubit/Trelis. To get started we recommend to the inpatients to open Cubit/Trelis and to click on the following symbol: ![image](figures/play_journal_file).<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div>. Then select the files of type Python Files (\*.py) and play the following script:
+Trelis (that was known as Cubit)[2] is a 2D/3D finite element grid generator distributed by Csimsoft which can be used for the generation of quadrangle and hexahedral meshes. Trelis has a convenient interface with Python (module cubit) which allows to create meshes from Python scripts. To get started with Cubit/Trelis we recommend you the step-by-step tutorials available at: http://www.csimsoft.com/tutorials.jsp Many powerful graphical tools are available, and very useful, but we will focus here on the command line functionalities and especially the Python interface which is the real force of Cubit/Trelis. To get started we recommend to the inpatients to open Cubit/Trelis and to click on the following symbol: ![image](figures/play_journal_file.png).<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div>. Then select the files of type Python Files (\*.py) and play the following script:
 
         utils/cubit2specfem2d/simplest2DexampleWithPmls.py
 
@@ -130,7 +130,7 @@ In the case you want to perform an axisymmetric simulation, we recommend you rat
 
         utils/cubit2specfem2d/simpleAxisym2dMesh.py
 
-It will create a simple mesh with PMLs. Then re-click on ![image](figures/play_journal_file) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> and play:
+It will create a simple mesh with PMLs. Then re-click on ![image](figures/play_journal_file.png) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> and play:
 
         utils/cubit2specfem2d/cubit2specfem2d.py
 
@@ -174,7 +174,7 @@ To be more precise:
 
 If you use PML and an external velocity and density model (e.g., setting flag “`MODEL`” to `tomography`), you should be careful because mathematically a PML cannot handle heterogeneities along the normal to the PML edge inside the PML layer. This comes from the fact that the damping profile that is defined assumes a constant velocity and density model along the normal direction. Thus, you need to modify your velocity and density model in order for it to be 1D inside the PML, as shown in Figure [fig:modify<sub>e</sub>xternal<sub>v</sub>elocity<sub>m</sub>odel<sub>t</sub>o<sub>u</sub>se<sub>P</sub>ML]. This applies to the bottom layer as well; there you should make sure that your model is 1D and thus constant along the vertical direction. To summarize, only use a 2D velocity and density model inside the physical region, and in all the PML layers extend it by continuity from its values along the inner PML edge.
 
-![How to modify your external 2D velocity and density model in order to use PML. Such a modification is not needed when using Stacey absorbing boundary conditions (but such conditions are significantly less efficient).<span data-label="fig:modifyexternalvelocitymodeltousePML"></span>](figures/how_to_use_PML_with_external_velocity_model)
+![How to modify your external 2D velocity and density model in order to use PML. Such a modification is not needed when using Stacey absorbing boundary conditions (but such conditions are significantly less efficient).<span data-label="fig:modifyexternalvelocitymodeltousePML"></span>](figures/how_to_use_PML_with_external_velocity_model.pdf)
 <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: How to modify your external 2D velocity and density model in order to use PML. Such a modification is not needed when using Stacey absorbing boundary conditions (but such conditions are significantly less efficient).<span data-label="fig:modifyexternalvelocitymodeltousePML"></span></span></div>
 
 Controlling the quality of an external mesh
