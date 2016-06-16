@@ -333,7 +333,7 @@ However in practice for technical reasons it is approximated based on the sum of
 Note on viscoelasticity in the 2D plane strain approximation
 ------------------------------------------------------------
 
-In 2D plane strain, one spatial dimension is much greater than the others (see for example: http://www.engineering.ucsb.edu/ hpscicom/projects/stress/introge.pdf) and thus \(\kappa = \lambda + \mu\) in 2D plane strain (instead of \(\kappa = \lambda + \frac{2}{3} \mu\) in 3D). See for example J. M. Carcione, Kosloff, and Kosloff (1988b) equation (A9), and equation 6 in http://cherrypit.princeton.edu/papers/paper-99.pdf.
+In 2D plane strain, one spatial dimension is much greater than the others (see for example: [http://www.engineering.ucsb.edu/ hpscicom/projects/stress/introge.pdf](http://www.engineering.ucsb.edu/ hpscicom/projects/stress/introge.pdf)) and thus \(\kappa = \lambda + \mu\) in 2D plane strain (instead of \(\kappa = \lambda + \frac{2}{3} \mu\) in 3D). See for example J. M. Carcione, Kosloff, and Kosloff (1988b) equation (A9), and equation 6 in <http://cherrypit.princeton.edu/papers/paper-99.pdf>.
 
 In 2D axisymmetric I think the 2/3 coefficient is OK, but it would be worth doublechecking.
 
