@@ -4,6 +4,7 @@
     -   [How to use SPECFEM2D](#how-to-use-specfem2d)
     -   [How to use Gmsh to generate an external mesh](#how-to-use-gmsh-to-generate-an-external-mesh)
     -   [How to use Cubit/Trelis to generate an external mesh](#how-to-use-cubittrelis-to-generate-an-external-mesh)
+        -   [Note about Cubit/Trelis built-in Python](#note-about-cubittrelis-built-in-python)
     -   [Notes about absorbing PMLs](#notes-about-absorbing-pmls)
     -   [Controlling the quality of an external mesh](#controlling-the-quality-of-an-external-mesh)
     -   [Controlling how the mesh samples the wave field](#controlling-how-the-mesh-samples-the-wave-field)
@@ -34,6 +35,9 @@ To run the mesher, please follow these steps:
 
     free\_surface\_file  
     is the file describing the edges forming the acoustic free surface: number of edges on the first line, then on each line: number of the element, number of nodes forming the free surface (1 for a point, 2 for an edge), the nodes forming the free surface for this element. If you do not want any free surface, just put 0 on the first line; you then get a rigid surface instead.
+
+    axial\_elements\_file  
+    is the file describing the axial elements in the case of an axisymmetric simulation. See Section [sec:axisym].
 
     absorbing\_surface\_file  
     is the file describing the edges forming the absorbing boundaries: number of edges on the first line, then on each line: number of the element, number of nodes forming the absorbing edge (must always be equal to 2), the two nodes forming the absorbing edge for this element, and then the type of absorbing edge: 1 for BOTTOM, 2 for RIGHT, 3 for TOP and 4 for LEFT. Only two nodes per element can be listed, i.e., the second parameter of each line must always be equal to 2. If one of your elements has more than one edge along a given absorbing contour (e.g., if that contour has a corner) then list it twice, putting the first edge on the first line and the second edge on the second line. Do not list the same element with the same absorbing edge twice or more, otherwise absorption will not be correct because the edge integral will be improperly subtracted several times. If one of your elements has a single point along the absorbing contour rather than a full edge, do NOT list it (it would have no weight in the contour integral anyway because it would consist of a single point). If you use 9-node elements, list only the first and last points of the edge and not the intermediate point located around the middle of the edge; the right 9-node curvature will be restored automatically by the code.
@@ -136,13 +140,41 @@ It will create a simple mesh with PMLs. Then re-click on ![image](figures/play_j
 
         utils/cubit2specfem2d/cubit2specfem2d.py
 
-This script will create (in current directory) all the mesh files necessary for a SPECFEM2D simulation.
+This script will create (in current directory) all the mesh files necessary for a SPECFEM2D simulation. Other commented examples are available. We particularly recommend you to look at the folder
+`EXAMPLES/paper_axisymmetry_example` beginning by reading the README available there. Read carefully the comments in these scripts, they are helpful. Another way to use Python together with Cubit/Trelis is to use the script tab. This tab is a real Python terminal that can be used to pass command line python instruction to Cubit/Trelis through the cubit module. In the case of the Script tab is not visible in the command line panel (at the bottom of the screen) do:
 
-Read carefully the comments in these scripts, they are helpful. Another way to use Python together with Cubit/Trelis is to use the script tab. This tab is a real Python terminal that can be used to pass command line python instruction to cubit through the cubit module. In the case of the Script tab is not visible in the command line panel (at the bottom of the screen) do:
-
-        Tools -> Options... -> Layout -> Cubit Layout -> Show script tab
+        Tools -> Options... -> Layout [-> Cubit Layout] -> Show script tab
 
 This tab will allow you to play the scripts one line after another directly in Cubit/Trelis. With this you should be able to understand how to create meshes and export them under SPECFEM2D format.
+
+### Note about Cubit/Trelis built-in Python
+
+Beware, there are some (annoying) differences between cubit built-in Python and the actual Python langage:
+
+-   `aString + ’anotherString’` can cause problems even after being stored:
+    `a = aString`
+    `b = a + ’anotherString’`
+    Example which is not working:
+
+        pathToMeshDir = pathToSpecfem + 'EXAMPLES/paper_axisymmetry_example/MESH'
+        cubit.cmd('cd \"'+pathToMeshDir+'\"')
+
+-   No comments after double dots:
+    Example which is not working:
+
+        if True: # Just a dummy comment
+            print "Ok!"
+
+    This example works without the comment.
+
+-   `os.makedirs(/aDirectory/)` does not work. It creates a directory named ``
+    !!!!! To remove that do: `rm -R ./` AND NEVER `rm -rf ` !!!!!
+
+-   `sys.argv` can not be used
+
+-   No comments ` ` at the beginning of a script
+
+And probably many others! Think about that before getting mad.
 
 Notes about absorbing PMLs
 --------------------------
@@ -226,4 +258,5 @@ If you see that you have a significant number of mesh elements below the thresho
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Dec 12, 2017)
 

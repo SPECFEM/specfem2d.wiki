@@ -4,6 +4,7 @@
     -   [Notes about `DATA/Par_file` parameters](#notes-about-datapar_file-parameters)
     -   [Notes about `DATA/SOURCE` parameters](#notes-about-datasource-parameters)
     -   [How to run elastic wave simulations](#how-to-run-elastic-wave-simulations)
+    -   [How to run axisymmetric wave simulations](#how-to-run-axisymmetric-wave-simulations)
     -   [How to run anisotropic wave simulations](#how-to-run-anisotropic-wave-simulations)
     -   [How to run poroelastic wave simulations](#how-to-run-poroelastic-wave-simulations)
     -   [Coupled simulations](#coupled-simulations)
@@ -72,6 +73,11 @@ When viscoelasticity is turned on, the `Vp` and `Vs` values that are read here a
 
 nbregions  
 With `MODEL = default` chosen, a variety of simple layered model configurations can be specified using the `nbregions` device.
+
+Regarding attenuation (viscoelasticity), in the Par\_file you need to select the number of standard linear solids (N\_SLS) to use to mimic a constant \(Q\) quality factor. Using N\_SLS = 3 is always safe. If (and only if) you know what you are doing, you can try to reduce that in order to reduce the cost of the simulations. Figure [fig:selectNSLS] shows values that you can consider using (again, if and only if you know what you are doing). That table has been created by Zhinan Xie using a comparison between results obtained with a truly-constant \(Q\) and results obtained with its approximation based on N\_SLS standard linear solids. The comparison is performed using the time-frequency misfit and goodness-of-fit criteria proposed by Kristeková, Kristek, and Moczo (2009). The table is drawn for a dimensionless parameter representing the distance of propagation.
+
+![Table showing how you can select a value of N\_SLS smaller than 3, if and only if you know what you are doing.<span data-label="fig:selectNSLS"></span>](figures/minimum_number_of_SLS_that_can_be_used_in_viscoelastic_simulation.png)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: Table showing how you can select a value of N\_SLS smaller than 3, if and only if you know what you are doing.<span data-label="fig:selectNSLS"></span></span></div>
 
 Notes about `DATA/SOURCE` parameters
 ------------------------------------
@@ -147,7 +153,51 @@ To run a SH (membrane) waves calculation travelling in the \(x\)-\(z\) plane wit
 
 This feature is only implemented for elastic materials and sensitivity kernels can be calculated (see Tape, Liu, and Tromp (2007) for details on membrane surface waves).
 
-A useful Python script called `SEM_save_dir.py`, written by Paul Cristini from Laboratoire de Mecanique et d’Acoustique, CNRS, Marseille, France, is provided. It allows one to automatically save all the parameters and results of a given simulation.
+An optional useful Python script called `SEM_save_dir.py` is provided. It allows one to automatically save all the parameters and results of a given simulation.
+
+How to run axisymmetric wave simulations
+----------------------------------------
+
+Axisymmetric simulations are possible in SPECFEM2D. For these simulations the 2D domain simulated is physically the meridional 2D shape of an axisymmetric 3D domain. We invite you to read our publication (Bottero et al. 2016) as an introduction. To set the geometry as axisymmetric turn the flag `AXISYM` to `.true.` in the `Par_file`:
+
+       AXISYM                          = .true.
+
+The left border of the model becomes then a symmetry axis. The wavefield calculated is then physically a 3D wavefield obtained by revolution of a 2D wavefield around its left border.
+Note about the source:
+In axisymmetric geometry the whole model is symmetric with respect to this axis, including the source. Hence if the source is not on the axis it will physically have a circular shape. This is still possible and relevant for some applications as non destructive testing but is most of the time unwanted. This has to be kept in mind. In acoustic medium, as an explosion in a fluid is naturally axisymmetric, the wavefield generated has the correct 3D shape. However, if the source is put in an elastic solid, its 3D radiation pattern will be axisymmetric.
+Getting started:
+To get started a simple example is available in `EXAMPLES/axisymmetric_case_AXISYM_option`, we encourage you to read the `README` file you will find there. This example contains an example of the use of `AXISYM` option plus a validation using the semi-analytical code OASES (Schmidt (2004)). In this example the domain studied is a water layer lying above a viscoelastic medium. The source is an explosion in the water and the domain is bounded with PMLs.
+Note about external meshers:
+Using external meshers is possible in axisymmetric geometry. An example is available in
+`EXAMPLES/paper_axisymmetry_example` with the mesher Cubit/Trelis (<http://www.csimsoft.com/trelis>). We invite you to check this example and read the previous chapter for more details. The only difference with plane-strain geometry is that SPECFEM2D needs an additional file defining axial elements. The path to this file has to be given in the `Par_file`:
+
+       axial_elements_file             = /path/to/the/axial_elements_file
+
+The axial elements file has the following structure:
+
+            48
+             1          2       8456       8457
+             2          2       8457       8458
+             3          2       8458       8459
+             4          2       8459       8460
+           623          2        171        204
+          1053          2        172       9512
+          1054          2        172        173
+          1055          2        173        174
+          ...
+
+Which is similar to free surface files. Hence the first line contains the number of axial elements, then the other lines contain four columns: element id, number of nodes describing an axial element (always 2), first node id, second node id. Note that the axis elements must include the possible (up and/or down) PMLs elements in contact with the axis. For simplicity we assume that the mesh elements that are in contact with the symmetry axis are in contact with it by a full edge rather than by a single point, i.e. we exclude cases as that of Figure [fig:meshrestrictionontheaxis]. This amounts to imposing that the leftmost layer of elements in the mesh be structured rather than non structured; The rest of the mesh can be non structured.
+
+![[fig:meshrestrictionontheaxis] For simplicity we exclude cases in which the mesh elements that are in contact with the symmetry axis are in contact with it by a single point instead of by a full edge, such as element \(\bar{\Omega}_2\) here. This amounts to imposing that the leftmost layer of elements in the mesh be structured rather than non structured; The rest of the mesh can be non structured.](figures/meshrestrictionontheaxis-eps-converted-to.pdf)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: [fig:meshrestrictionontheaxis] For simplicity we exclude cases in which the mesh elements that are in contact with the symmetry axis are in contact with it by a single point instead of by a full edge, such as element \(\bar{\Omega}_2\) here. This amounts to imposing that the leftmost layer of elements in the mesh be structured rather than non structured; The rest of the mesh can be non structured.</span></div>
+
+Note about the resolution:
+In axisymmetry a different quadrature is used in the axial elements making the number of points per wavelength necessary a slightly bigger (\(\approx 25\%\)) than in plane-strain.
+Note about a small remaining bug:
+It has to be noted that a small bug is still hiding somewhere in the code. Indeed the output signals generated are correct in the whole domain except in the element containing the source. This small bug has not been solved so far but not prevent to use the code.
+Note about a demo code to learn:
+A simplistic demo code is available in
+`utils/small_SEM_solver_in_Fortran_without_MPI_to_learn`. This simple code is useful to learn how the spectral-element method works in both plane-strain and axisymmetric geometries. Have a look to it if interested. Once in its directory, type `./make_Fortran_2D_axisymmetric.csh` and then `./xspecfem2D` to compile and run. The bug discussed above is not present in this small code.
 
 How to run anisotropic wave simulations
 ---------------------------------------
@@ -348,6 +398,8 @@ Berland, J., C. Bogey, and C. Bailly. 2006. “Low-Dissipation and Low-Dispersio
 
 Blanc, Émilie, Dimitri Komatitsch, Emmanuel Chaljub, Bruno Lombard, and Zhinan Xie. 2016. “Highly Accurate Stability-Preserving Optimization of the Zener Viscoelastic Model, with Application to Wave Propagation in the Presence of Strong Attenuation.” *Geophys. J. Int.* 205 (1): 427–39. doi:[10.1093/gji/ggw024](http://dx.doi.org/10.1093/gji/ggw024).
 
+Bottero, Alexis, Paul Cristini, Dimitri Komatitsch, and Mark Asch. 2016. “An Axisymmetric Time-Domain Spectral-Element Method for Full-Wave Simulations: Application to Ocean Acoustics.” *J. Acoust. Soc. Am.* 140 (5): 3520–30. doi:[10.1121/1.4965964](http://dx.doi.org/10.1121/1.4965964).
+
 Carcione, J. M., D. Kosloff, and R. Kosloff. 1988a. “Wave Propagation Simulation in an Elastic Anisotropic (Transversely Isotropic) Solid.” *Q. J. Mech. Appl. Math.* 41 (3): 319–45.
 
 ———. 1988b. “Wave Propagation Simulation in a Linear Viscoelastic Medium.” *Geophys. J. Int.* 95: 597–611.
@@ -362,15 +414,20 @@ Helmberger, Donald V., and John E. Vidale. 1988. “Modeling Strong Motions Prod
 
 Komatitsch, D., and J. Tromp. 2002. “Spectral-Element Simulations of Global Seismic Wave Propagation-I. Validation.” *Geophys. J. Int.* 149 (2): 390–412. doi:[10.1046/j.1365-246X.2002.01653.x](http://dx.doi.org/10.1046/j.1365-246X.2002.01653.x).
 
+Kristeková, Miriam, Jozef Kristek, and Peter Moczo. 2009. “Time-Frequency Misfit and Goodness-of-Fit Criteria for Quantitative Comparison of Time Signals.” *Geophys. J. Int.* 178 (2): 813–25. doi:[10.1111/j.1365-246X.2009.04177.x](http://dx.doi.org/10.1111/j.1365-246X.2009.04177.x).
+
 Li, Dunzhu, Don Helmberger, Robert W. Clayton, and Daoyuan Sun. 2014. “Global Synthetic Seismograms Using a 2-D Finite-Difference Method.” *Geophys. J. Int.* 197 (2): 1166–83. doi:[10.1093/gji/ggu050](http://dx.doi.org/10.1093/gji/ggu050).
 
 Morency, C., and J. Tromp. 2008. “Spectral-Element Simulations of Wave Propagation in Poroelastic Media.” *Geophys. J. Int.* 175: 301–45.
 
 Pilant, Walter L. 1979. *Elastic Waves in the Earth*. Vol. 11 of Developments in Solid Earth Geophysics Series. Amsterdam, The Netherlands: Elsevier Scientific Publishing Company.
 
+Schmidt, H. 2004. *OASES Version 3.1 User Guide and Reference Manual*. Center for Ocean Engineering, Massachusetts Institute of Technology, USA.
+
 Tape, Carl, Qinya Liu, and Jeroen Tromp. 2007. “Finite-Frequency Tomography Using Adjoint Methods - Methodology and Examples Using Membrane Surface Waves.” *Geophys. J. Int.* 168 (3): 1105–29. doi:[10.1111/j.1365-246X.2006.03191.x](http://dx.doi.org/10.1111/j.1365-246X.2006.03191.x).
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
+> (Dec 12, 2017)
 
