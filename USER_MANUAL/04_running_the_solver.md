@@ -47,11 +47,13 @@ Please consider these following points, when running the solver:
 Notes about `DATA/Par_file` parameters
 --------------------------------------
 
+***The default `DATA/Par_file` provided in the root directory of the code contains detailed comments and should be almost self-explanatory (note that some of the older `DATA/Par_file` files provided in the `EXAMPLES` directory work fine but some of the comments they contain may be obsolete or even wrong; thus refer to the default `DATA/Par_file` instead for reliable explanations).***
+
 USE\_TRICK\_FOR\_BETTER\_PRESSURE  
 This option can only be used so far if all the receivers record pressure and are in acoustic elements. Use a trick to increase accuracy of pressure seismograms in fluid (acoustic) elements: use the second derivative of the source for the source time function instead of the source itself, and then record `potential_acoustic()` as pressure seismograms instead of `potential_dot_dot_acoustic()`; this is mathematically equivalent, but numerically significantly more accurate because in the explicit Newmark time scheme acceleration is accurate at zeroth order while displacement is accurate at second order, thus in fluid elements `potential_dot_dot_acoustic()` is accurate at zeroth order while `potential_acoustic()` is accurate at second order and thus contains significantly less numerical noise.
 
 READ\_VELOCITIES\_AT\_f0  
-shift (i.e. change) velocities read from the input file to take average physical dispersion into account, i.e. if needed change the reference frequency at which these velocities are defined internally in the code: by default, the velocity values that are read at the end of this Par\_file of the code are supposed to be the unrelaxed values, i.e. the velocities at infinite frequency. We may want to change this and impose that the values read are those for a given frequency (here f0\_attenuation). (when we do this, velocities will then slightly decrease and waves will thus slightly slow down)
+shift (i.e. change) velocities read from the input file to take average physical dispersion into account, i.e. if needed change the reference frequency at which these velocities are defined internally in the code: by default, the velocity values that are read at the end of this Par\_file of the code are supposed to be the unrelaxed values, i.e. the velocities at infinite frequency. If you set this flage to .true., the values read are then those for a given frequency called ATTENUATION\_f0\_REFERENCE.
 
 nbmodels  
 With `MODEL = default` chosen, a variety of simple velocity and density models can be defined using the `nbmodels` device.
@@ -97,7 +99,10 @@ source\_type
 Set this value equal to `1` for elastic forces or acoustic pressure, set this to `2` for moment tensor sources. For a plane wave including converted and reflected waves at the free surface, P wave = 1, S wave = 2, Rayleigh wave = 3; for a plane wave without converted nor reflected waves at the free surface, i.e. the incident wave only, P wave = 4, S wave = 5. (incident plane waves are turned on by parameter `initialfield` in `DATA/Par_file`).
 
 time\_function\_type  
-Choose a source-time function: set this value to `1` to use a Ricker, `2` the first derivative, `3` a Gaussian, `4` a Dirac or `5` a Heaviside source-time function.
+Choose a source-time function: set this value to `1` to use a Ricker, i.e. the second derivative of a Gaussian, `2` to use the first derivative of a Gaussian, `3` to use a Gaussian, `4` to use a Dirac or `5` to use a Heaviside source-time function. Note that we use the standard definition of a Ricker, for a dominant frequency \(f_0\): \(\mathrm{Ricker}(t) = (1 - 2 a t^2) e^{-a t^2}\), with \(a = \pi^2 f_0^2\), whose Fourier transform is thus: \(\frac{1}{2} \frac{\sqrt{\pi}\omega^2}{a^{3/2}}e^{-\frac{\omega^2}{4 a}}\) This gives the wavelet of Figure [fig:RickerWavelet].
+
+![We use the standard definition of a Ricker (i.e., second derivative of a Gaussian). Image taken from <http://subsurfwiki.org>.<span data-label="fig:RickerWavelet"></span>](figures/Ricker_wavelet.png)
+<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: We use the standard definition of a Ricker (i.e., second derivative of a Gaussian). Image taken from <http://subsurfwiki.org>.<span data-label="fig:RickerWavelet"></span></span></div>
 
 f0  
 Set this to the dominant frequency of the source. For point-source simulations using a Heaviside source-time function (`time_function_type = 5`), we recommend setting the source frequency parameter `f0` equal to a high value, which corresponds to simulating a step source-time function, i.e., a moment-rate function that is a delta function.
@@ -320,35 +325,35 @@ How to choose the time step
 
 Three different explicit conditionally-stable time schemes can be used for elastic, acoustic (fluid) or coupled elastic/acoustic media: the Newmark method, the low-dissipation and low-dispersion fourth-order six-stage Runge-Kutta method (LDDRK4-6) presented in Berland, Bogey, and Bailly (2006), and the classical fourth-order four-stage Runge-Kutta (RK4) method. Currently the last two methods are not implemented for poroelastic media. According to <span>De Basabe</span> and Sen (2010) and Berland, Bogey, and Bailly (2006), with different degrees \(N=NGLLX-1\) of the GLL basis functions the CFL bounds are given in the following tables. Note that by default the SPECFEM solver uses \(NGLLX = 5\) and thus a degree \(N = 4\), which is thus the value you should use in most cases in the following tables. You can directly compare these values with the value given in sentence ‘Max stability for P wave velocity’ in file `output_solver.txt` to see whether you set the correct \(\Delta t\) in `Par_file` or not. For elastic simulation, the CFL value given in `output_solver.txt` does not consider the \(V_p/V_s\) ratio, but the CFL limit slight decreases when \(V_p/V_s\) increases. In viscoelastic simulations the CFL limit does not change compared to the elastic case because we use a rational approximation of a constant quality factor Q, which has no attenuation effect on zero-frequency waves. Additionally, if you use C-PML absorbing layers in your simulations, which are implemented for the Newmark and LDDRK4-6 techniques but not for the classical RK4), the CFL upper limit decreases to approximately 95% of the limit without absorbing layers in the case of Newmark and to 85% in the case of LDDRK4-6.
 
-|:------------:|:-------:|:--------:|:-----:|
-| Degree \(N\) | Newmark | LDDRK4-6 |  RK4  |
-|   [0.5ex] 1  |  0.709  |   1.349  | 1.003 |
-|       2      |  0.577  |   1.098  | 0.816 |
-|       3      |  0.593  |   1.129  | 0.839 |
-|              |         |          |       |
-|       5      |  0.608  |   1.157  | 0.860 |
-|       6      |  0.608  |   1.157  | 0.860 |
-|       7      |  0.608  |   1.157  | 0.860 |
-|       8      |  0.607  |   1.155  | 0.858 |
-|       9      |  0.607  |   1.155  | 0.858 |
-|      10      |  0.607  |   1.155  | 0.858 |
-|     [1ex]    |         |          |       |
+|:------------:|:-------:|:--------:|:-------:|
+| Degree \(N\) | Newmark | LDDRK4-6 |   RK4   |
+|   [0.5ex] 1  |  0.709  |   1.349  |  1.003  |
+|       2      |  0.577  |   1.098  |  0.816  |
+|       3      |  0.593  |   1.129  |  0.839  |
+|      *4*     | *0.604* |  *1.150* | *0.854* |
+|       5      |  0.608  |   1.157  |  0.860  |
+|       6      |  0.608  |   1.157  |  0.860  |
+|       7      |  0.608  |   1.157  |  0.860  |
+|       8      |  0.607  |   1.155  |  0.858  |
+|       9      |  0.607  |   1.155  |  0.858  |
+|      10      |  0.607  |   1.155  |  0.858  |
+|     [1ex]    |         |          |         |
 
 [table:CFLacoustic]
 
-|:------------:|:-------:|:--------:|:-----:|
-| Degree \(N\) | Newmark | LDDRK4-6 |  RK4  |
-|   [0.5ex] 1  |  0.816  |   1.553  | 1.154 |
-|       2      |  0.666  |   1.268  | 0.942 |
-|       3      |  0.684  |   1.302  | 0.967 |
-|              |         |          |       |
-|       5      |  0.700  |   1.332  | 0.990 |
-|       6      |  0.700  |   1.332  | 0.990 |
-|       7      |  0.700  |   1.332  | 0.990 |
-|       8      |  0.699  |   1.330  | 0.989 |
-|       9      |  0.698  |   1.328  | 0.987 |
-|      10      |  0.698  |   1.328  | 0.987 |
-|     [1ex]    |         |          |       |
+|:------------:|:-------:|:--------:|:-------:|
+| Degree \(N\) | Newmark | LDDRK4-6 |   RK4   |
+|   [0.5ex] 1  |  0.816  |   1.553  |  1.154  |
+|       2      |  0.666  |   1.268  |  0.942  |
+|       3      |  0.684  |   1.302  |  0.967  |
+|      *4*     | *0.697* |  *1.327* | *0.986* |
+|       5      |  0.700  |   1.332  |  0.990  |
+|       6      |  0.700  |   1.332  |  0.990  |
+|       7      |  0.700  |   1.332  |  0.990  |
+|       8      |  0.699  |   1.330  |  0.989  |
+|       9      |  0.698  |   1.328  |  0.987  |
+|      10      |  0.698  |   1.328  |  0.987  |
+|     [1ex]    |         |          |         |
 
 [table:CFLelastic]
 
@@ -429,5 +434,5 @@ Tape, Carl, Qinya Liu, and Jeroen Tromp. 2007. “Finite-Frequency Tomography Us
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Dec 12, 2017)
+> (Jul 26, 2018)
 

@@ -130,6 +130,8 @@ $contents = '';
 # pages
 $pages = '';
 
+$category_bk = '';
+
 # loops over .tex files
 foreach $name (@objects) {
   chomp $name;
@@ -159,10 +161,15 @@ foreach $name (@objects) {
   $category = '';
   if ( $filename =~ /^[A-Z]_/){
     $category = 'Appendix';
-  }elsif ( $filename =~ /^[0-9]{2}_/){
+  }elsif ( $filename =~ /^[0-9]{2}_/ || $filename =~ /^[0-9]{2}b_/ ){
     $category = 'User manual';
   }else{
     $category = 'About';
+  }
+  # new format (multilevel doc: https://www.mkdocs.org/user-guide/writing-your-docs/#configure-pages-and-navigation)
+  if ( $category ne $category_bk ){
+    $pages .= "- $category:\n";
+    $category_bk = $category;
   }
 
   # temporary file
@@ -208,6 +215,8 @@ foreach $name (@objects) {
   close(FILE);
   # replaces tilde
   for(@text){ s/\~/ /g };
+  # replaces \red
+  for(@text){ s/\\red/\\emph/g };
   # replaces file content
   open(FILE,">$tmp") or die "Couldn't open temporary file: $tmp";
   print FILE @text;
@@ -314,7 +323,11 @@ foreach $name (@objects) {
       #print STDOUT "  contents name $name renamed to $uppername\n";
 
       # pages format for mkdocs.yml
-      $pages .= "- [$newfilename, \'$category\', \'$uppername\']\n";
+      # old format
+      #$pages .= "- [$newfilename, \'$category\', \'$uppername\']\n";
+      # new format (mkdocs 0.17.5)
+      #$pages .= "- $category:\n";
+      $pages .= "  - $uppername: \'$newfilename\'\n";
       #print STDOUT "  file $mkname has category $category\n";
     }
   }
@@ -578,18 +591,26 @@ if ( $format =~ /markdown/ ){
   print FILE "\n";
   print FILE "# RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978\n";
   print FILE "# but bootstrap would be nicer...\n";
+  # theme changes in versions > 0.17.0:
+  # https://www.mkdocs.org/about/release-notes/#version-0170-2017-10-19
+  # https://www.mkdocs.org/about/release-notes/#theme-customization-1164
   print FILE "theme: readthedocs\n";
   print FILE "#theme: bootstrap\n";
   print FILE "\n";
   print FILE "docs_dir: ./USER_MANUAL\n";
   print FILE "site_dir: ./site\n";
   print FILE "\n";
-  print FILE "strict: true\n";
+  # checks links: https://www.mkdocs.org/user-guide/configuration/#strict
+  # unsetting strict, readthedocs fails at the moment due to theme option changes in mkdocs
+  print FILE "#strict: true\n";
   print FILE "\n\n";
 
   # pages layout
   print FILE "pages:\n";
-  print FILE "- [index.md, 'Home']\n";
+  # old format
+  #print FILE "- [index.md, 'Home']\n";
+  # new format
+  print FILE "- Home: 'index.md'\n";
   print FILE $pages . "\n";
   close(FILE);
 

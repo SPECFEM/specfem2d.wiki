@@ -24,23 +24,28 @@ theme: readthedocs
 docs_dir: ./USER_MANUAL
 site_dir: ./site
 
-strict: true
+#strict: true
 
 
 pages:
-- [index.md, 'Home']
-- [01_introduction.md, 'User manual', '01 Introduction']
-- [02_getting_started.md, 'User manual', '02 Getting Started']
-- [03_mesh_generation.md, 'User manual', '03 Mesh Generation']
-- [04_running_the_solver.md, 'User manual', '04 Running The Solver']
-- [05_adjoint_simulations.md, 'User manual', '05 Adjoint Simulations']
-- [06_doing_tomography.md, 'User manual', '06 Doing Tomography']
-- [07_oil_and_gas_industry_simulations.md, 'User manual', '07 Oil And Gas Industry Simulations']
-- [08_informations_for_developers.md, 'User manual', '08 Informations For Developers']
-- [A_troubleshooting.md, 'Appendix', 'A Troubleshooting']
-- [B_license.md, 'Appendix', 'B License']
-- [authors.md, 'About', 'Authors']
-- [copyright_and_version.md, 'About', 'Copyright And Version']
-- [notes_and_acknowledgement.md, 'About', 'Notes And Acknowledgement']
-- [sponsors.md, 'About', 'Sponsors']
+- Home: 'index.md'
+- User manual:
+  - 01 Introduction: '01_introduction.md'
+  - 02 Getting Started: '02_getting_started.md'
+  - 03 Mesh Generation: '03_mesh_generation.md'
+  - 04 Running The Solver: '04_running_the_solver.md'
+  - 05 Adjoint Simulations: '05_adjoint_simulations.md'
+  - 06 Doing Tomography: '06_doing_tomography.md'
+  - 07 Oil And Gas Industry Simulations: '07_oil_and_gas_industry_simulations.md'
+  - 08 Informations For Developers: '08_informations_for_developers.md'
+- Appendix:
+  - A Reference Frame: 'A_reference_frame.md'
+  - B Channel Codes: 'B_channel_codes.md'
+  - C Troubleshooting: 'C_troubleshooting.md'
+  - D License: 'D_license.md'
+- About:
+  - Authors: 'authors.md'
+  - Copyright And Version: 'copyright_and_version.md'
+  - Notes And Acknowledgement: 'notes_and_acknowledgement.md'
+  - Sponsors: 'sponsors.md'
 
