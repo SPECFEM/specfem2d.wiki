@@ -1,22 +1,22 @@
 # User manual
 
-![SPECFEM2D](wiki/figures/specfem2d.jpg "SPECFEM2D screenshot")
+![SPECFEM2D](figures/specfem2d.jpg "SPECFEM2D screenshot")
 
+**Table of Contents**
 
-- [[01_introduction]]
-- [[02_getting_started]]
-- [[03_mesh_generation]]
-- [[04_running_the_solver]]
-- [[05_adjoint_simulations]]
-- [[06_doing_tomography]]
-- [[07_oil_and_gas_industry_simulations]]
-- [[08_informations_for_developers]]
-- [[A_reference_frame]]
-- [[B_channel_codes]]
-- [[C_troubleshooting]]
-- [[D_license]]
-- [[authors]]
-- [[copyright_and_version]]
-- [[manual_SPECFEM2D]]
-- [[notes_and_acknowledgement]]
-- [[sponsors]]
+- [01 Introduction](01_introduction.md)
+- [02 Getting Started](02_getting_started.md)
+- [03 Mesh Generation](03_mesh_generation.md)
+- [04 Running The Solver](04_running_the_solver.md)
+- [05 Adjoint Simulations](05_adjoint_simulations.md)
+- [06 Doing Tomography](06_doing_tomography.md)
+- [07 Oil And Gas Industry Simulations](07_oil_and_gas_industry_simulations.md)
+- [08 Informations For Developers](08_informations_for_developers.md)
+- [A Reference Frame](A_reference_frame.md)
+- [B Channel Codes](B_channel_codes.md)
+- [C Troubleshooting](C_troubleshooting.md)
+- [D License](D_license.md)
+- [Authors](authors.md)
+- [Copyright And Version](copyright_and_version.md)
+- [Notes And Acknowledgement](notes_and_acknowledgement.md)
+- [Sponsors](sponsors.md)
