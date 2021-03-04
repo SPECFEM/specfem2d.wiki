@@ -1,5 +1,6 @@
 **Development wiki**
 - [[Home]]
+- [[Development plan]]
 
 **User manual**
 - [[01_introduction]]
