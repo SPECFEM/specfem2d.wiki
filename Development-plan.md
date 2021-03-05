@@ -9,6 +9,7 @@ last update: March, 2021
 | external mesh merge arrays with internal material properties | medium | Q1 2021 | [10%] :wrench: | version 8.0 |
 | PML on GPU for elastic case  | medium | - | :cloud_with_rain: | version 8.0 |
 | poroelastic kernel / iterations / tools | medium | - | :zzz: |
+| HTI & TTI kernels<p>from [Wenyong's modified version](https://github.com/PanIGGCAS/SeisElastic2D_1.1/blob/master/specfem2d/src/specfem2D/compute_kernels.f90) | medium | - | - |
 | higher-order time scheme symplectic | low | - | - |
 
 ***
