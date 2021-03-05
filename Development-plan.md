@@ -23,6 +23,8 @@ last update: March, 2021
 ## Continuous testing
 
 [**Github Actions**](https://github.com/geodynamics/specfem2d/actions)<br>
+![Workflow](https://github.com/geodynamics/specfem2d/actions/workflows/CI.yml/badge.svg)
+<br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
 - for Pull requests: 
   - make
