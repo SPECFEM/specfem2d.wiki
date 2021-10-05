@@ -6,10 +6,11 @@ last update: March, 2021
 
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
-| external mesh merge arrays with internal material properties | medium | Q1 2021 | [10%] :wrench: | version 8.0 |
+| external mesh merge arrays with internal material properties | medium | 2021-10 | [100%] :heavy_check_mark: | version 8.0 |
 | PML on GPU for elastic case  | medium | - | :cloud_with_rain: | version 8.0 |
 | poroelastic kernel / iterations / tools | medium | - | :zzz: |
 | HTI & TTI kernels<p>from [Wenyong's modified version](https://github.com/PanIGGCAS/SeisElastic2D_1.1/blob/master/specfem2d/src/specfem2D/compute_kernels.f90) | medium | - | - |
+| time-reversal simulation (by Zoe) | high | Q4 2021 | :thumbsup: |
 | higher-order time scheme symplectic | low | - | - |
 
 ***
@@ -26,7 +27,7 @@ last update: March, 2021
 ![Workflow](https://github.com/geodynamics/specfem2d/actions/workflows/CI.yml/badge.svg)
 <br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
-- for Pull requests: 
+- for Pull requests:
   - make
 
 [**Buildbot**](http://specfem2d-buildbot.princeton.edu/waterfall)<br>
@@ -36,16 +37,16 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
 - for Pull requests:
   - make  
   - make --with-mpi  
-  - make --without-mpi 
+  - make --without-mpi
   - make --enable-double-precision
   - make --with-cuda=cuda5  
-  - make (w/ Intel) 
-  - tests example simple_topography_and_also_a_simple_fluid_layer 
+  - make (w/ Intel)
+  - tests example simple_topography_and_also_a_simple_fluid_layer
   - tests default Par_file
 
 - nightly builds:
   - simple_topography_and_also_a_simple_fluid_layer
-  - axisymmetric_case_AXISYM_option 
+  - axisymmetric_case_AXISYM_option
   - fluid_solid_external_mesh
   - LuoYang_fluid_solid_kernel
 
@@ -53,7 +54,7 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
 [**Travis-CI**](https://travis-ci.org/github/geodynamics/specfem2d)<br>
 [![Build Status](https://travis-ci.org/geodynamics/specfem2d.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem2d)
 <br>
-- for Pull requests: 
+- for Pull requests:
   - 30 different tests compile and run a limited number of timesteps
   - tests serial & MPI version
   - tests single & double precision & vectorization
@@ -90,6 +91,16 @@ hardware: CPU Intel(R) Xeon(R) CPU E5-2680 v3, GPU Tesla K40c<br>
   - example anisotropic GPU
   - example anisotropic_isotropic_model GPU
   - example check_amplitude_viscoelastic GPU
+
+[**Azure**](https://dev.azure.com/danielpeter22/SPECFEM2D/_build)<br>
+[![Azure Status](https://dev.azure.com/danielpeter22/SPECFEM2D/_apis/build/status/geodynamics.specfem2d?branchName=devel)](https://dev.azure.com/danielpeter22/SPECFEM2D/_build/latest?definitionId=6&branchName=devel)
+<br>
+OS: Ubuntu latest (20.04.3)
+
+- for Pull requests:
+  - compilation w/ GCC 7, 9 and 10
+  - compilation w/ CUDA 10 and 11
+  - example simple_topography_and_also_a_simple_fluid_layer
 
 ***
 
