@@ -4,7 +4,7 @@ Welcome to the development wiki of SPECFEM2D.
 
 - [[manual_SPECFEM2D]]: User manual of SPECFEM2D
 
-For information on how to contribute to the code, i.e., for how to make your modifications, additions or improvements part of the official package, please see our [development wiki for SPECFEM3D](https://github.com/geodynamics/specfem3d/wiki)
+For information on how to contribute to the code, i.e., for how to make your modifications, additions or improvements part of the official package, please see our [development wiki for SPECFEM3D](https://github.com/SPECFEM/specfem3d/wiki)
 
 
 ![SPECFEM2D](wiki/figures/specfem2d.jpg "SPECFEM2D screenshot")

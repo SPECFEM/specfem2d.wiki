@@ -17,6 +17,7 @@
 - [[D_license]]
 - [[authors]]
 - [[copyright_and_version]]
+- [[features]]
 - [[manual_SPECFEM2D]]
 - [[notes_and_acknowledgement]]
 - [[sponsors]]

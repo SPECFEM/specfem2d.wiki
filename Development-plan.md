@@ -23,8 +23,8 @@ last update: March, 2021
 
 ## Continuous testing
 
-[**Github Actions**](https://github.com/geodynamics/specfem2d/actions)<br>
-![Workflow](https://github.com/geodynamics/specfem2d/actions/workflows/CI.yml/badge.svg)
+[**Github Actions**](https://github.com/SPECFEM/specfem2d/actions)<br>
+![Workflow](https://github.com/SPECFEM/specfem2d/actions/workflows/CI.yml/badge.svg)
 <br>
 OS: Linux (Ubuntu-latest 20.04, Ubuntu 16.04), MacOS (v10.15 Catalina)<br>
 - for Pull requests:
@@ -51,8 +51,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - LuoYang_fluid_solid_kernel
 
 
-[**Travis-CI**](https://travis-ci.org/github/geodynamics/specfem2d)<br>
-[![Build Status](https://travis-ci.org/geodynamics/specfem2d.svg?branch=devel)](https://travis-ci.org/geodynamics/specfem2d)
+[**Travis-CI**](https://app.travis-ci.org/github/SPECFEM/specfem2d)<br>
+[![Build Status](https://travis-ci.org/SPECFEM/specfem2d.svg?branch=devel)](https://travis-ci.org/SPECFEM/specfem2d)
 <br>
 - for Pull requests:
   - 30 different tests compile and run a limited number of timesteps
@@ -69,8 +69,8 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - tests NO_BACKWARD_RECONSTRUCTION
   - tests moving sources
 
-[**Code coverage**](https://app.codecov.io/gh/geodynamics/specfem2d)<br>
-[![codecov](https://codecov.io/gh/geodynamics/specfem2d/branch/devel/graph/badge.svg)](https://codecov.io/gh/geodynamics/specfem2d)
+[**Code coverage**](https://app.codecov.io/gh/SPECFEM/specfem2d)<br>
+[![codecov](https://codecov.io/gh/SPECFEM/specfem2d/branch/devel/graph/badge.svg)](https://codecov.io/gh/SPECFEM/specfem2d)
 <br>
   - integrated through travis tests
   - includes only CPU code tests
