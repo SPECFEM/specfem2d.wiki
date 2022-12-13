@@ -1,19 +1,29 @@
 # Development plan
 
 ## SPECFEM2D
-last update: March, 2021
+last update: December, 2022
 
 
 | Feature | Priority | Timeline | Status | Version |
 ----------|----------|----------|------|-----|
-| external mesh merge arrays with internal material properties | medium | 2021-10 | [100%] :heavy_check_mark: | version 8.0 |
-| PML on GPU for elastic case  | medium | - | :cloud_with_rain: | version 8.0 |
+| PML on GPU for elastic case  | medium | - | :thumbsup: | version 8.1 |
 | poroelastic kernel / iterations / tools | medium | - | :zzz: |
 | HTI & TTI kernels<p>from [Wenyong's modified version](https://github.com/PanIGGCAS/SeisElastic2D_1.1/blob/master/specfem2d/src/specfem2D/compute_kernels.f90) | medium | - | - |
-| time-reversal simulation (by Zoe) | high | Q4 2021 | :thumbsup: |
+| time-reversal simulation (by Zoe) | medium | 2023 | :cloud_with_rain: |
 | higher-order time scheme symplectic | low | - | - |
 
+
+### Version history
+- version 8.0 (December 2022):<br>
+Etienne Bachmann, Alexis Bottero, Bryant Chow, Paul Cristini, Rene Gassmoeller, Michael Gineste, Felix Halpaap, Dimitri Komatitsch, Matthieu Lefebvre, Qiancheng Liu, Qinya Liu, Zhaolun Liu, David Luet, Ryan Modrak, Christina Morency, Daniel Peter, Eric Rosenkrantz, Herurisa Rusmanugroho, Elliott Sales de Andrade, Eduardo Valero Cano, Zhinan Xie, Zhendong Zhang
+  * various code improvements
+  * GPU support
+  * axisymmetric 2.5D simulations
+  * external mesh merge arrays with internal material properties
+
 ***
+
+### Issues
 
 | Issue | Priority | Timeline | Status |
 ----------|----------|----------|------|
