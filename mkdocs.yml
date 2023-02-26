@@ -21,8 +21,16 @@ copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem2d">SPECF
 theme: readthedocs
 #theme: bootstrap
 
+# additional CSS customization
+#extra_css: ./extra.css
+
+# custom docs path
 docs_dir: ./USER_MANUAL
 site_dir: ./site
+
+# 'Edit on Github' link
+edit_uri: wiki/USER_MANUAL/
+github_url: https://github.com/SPECFEM/specfem2d/wiki/USER_MANUAL
 
 #strict: true
 
