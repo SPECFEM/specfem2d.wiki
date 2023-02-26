@@ -27,20 +27,19 @@ theme:
 docs_dir: ./USER_MANUAL
 
 # additional CSS customization
-extra_css: 
-  - extra.css
+extra_css: [extra.css] 
 
 # output directory for generated html site
 site_dir: ./site
 
 # 'Edit on Github' link
 edit_uri: 'wiki/USER_MANUAL/'
-edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'
+#edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'
 
 #strict: true
 
 # site layout
-pages:
+nav:
 - Home: 'index.md'
 - User manual:
   - 01 Introduction: '01_introduction.md'
