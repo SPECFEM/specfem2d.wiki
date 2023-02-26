@@ -25,7 +25,7 @@ theme: readthedocs
 docs_dir: ./USER_MANUAL
 
 # additional CSS customization
-extra_css: ./USER_MANUAL/extra.css
+extra_css: extra.css
 
 #site_dir: ./site
 
