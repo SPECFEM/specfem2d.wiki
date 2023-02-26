@@ -21,7 +21,7 @@ copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem2d">SPECF
 # but bootstrap would be nicer...
 theme: 
   name: readthedocs
-  logo: figures/specfem_2d-cover.jpg
+  logo: './USER_MANUAL/figures/specfem_2d-cover.jpg'
 
 # custom docs path
 docs_dir: ./USER_MANUAL
@@ -34,7 +34,7 @@ extra_css:
 site_dir: ./site
 
 # 'Edit on Github' link
-#edit_uri: 'wiki/USER_MANUAL/'
+edit_uri: 'wiki/USER_MANUAL/'
 edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'
 
 #strict: true
