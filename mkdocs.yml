@@ -9,6 +9,7 @@
 #   http://127.0.0.1:8000
 #
 
+# site info
 site_name: SPECFEM2D
 site_url: https://geodynamics.org/resources/specfem2d
 site_description: Documentation for SPECFEM2D
@@ -19,20 +20,22 @@ copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem2d">SPECF
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...
 theme: readthedocs
-#theme: bootstrap
 
 # custom docs path
 docs_dir: ./USER_MANUAL
 
 # additional CSS customization
 extra_css: 
-    - extra.css
+  - extra.css
 
-#site_dir: ./site
+# output directory for generated html site
+site_dir: ./site
 
 # 'Edit on Github' link
-#edit_uri: wiki/USER_MANUAL/
-github_url: https://github.com/SPECFEM/specfem2d/wiki/USER_MANUAL
+edit_uri_template: wiki/USER_MANUAL/{path_noext}
+
+# logo
+logo: figures/specfem_2d-cover.jpg
 
 #strict: true
 
