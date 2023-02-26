@@ -1,0 +1,16 @@
+/* ----------------------------------------------------------------------------- 
+
+  extra CSS
+
+  customized style for readthedocs page: https://specfem2d.readthedocs.io/
+
+----------------------------------------------------------------------------- */
+
+.wy-side-nav-search {
+  background-color: #1e8a23;
+}
+
+.wy-nav-side {
+  background: #164417;
+}
+
