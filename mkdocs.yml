@@ -34,7 +34,7 @@ extra_css: [extra.css]
 site_dir: ./site
 
 # 'Edit on Github' link
-edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'
+edit_uri_template: 'wiki/{path_noext}'
 
 
 # site layout

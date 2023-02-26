@@ -660,7 +660,7 @@ if ( $format =~ /markdown/ ){
   #print FILE "#strict: true\n";
   #print FILE "\n";
   print FILE "# 'Edit on Github' link\n";
-  print FILE "edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'\n";
+  print FILE "edit_uri_template: 'wiki/{path_noext}'\n";
   print FILE "\n\n";
 
   # pages layout
