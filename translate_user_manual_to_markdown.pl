@@ -644,7 +644,13 @@ if ( $format =~ /markdown/ ){
   # https://www.mkdocs.org/about/release-notes/#theme-customization-1164
   print FILE "theme:\n";
   print FILE "  name: readthedocs\n";
-  print FILE "  logo: 'figures/specfem_2d-cover.jpg'\n";
+  if ($version_type == 0) {
+    print FILE "  logo: 'figures/specfem_3d_globe-cover.jpg'\n";
+  } elsif ($version_type == 1){
+    print FILE "  logo: 'figures/specfem_3d_Cartesian-cover.jpg'\n";
+  } elsif ($version_type == 2){
+    print FILE "  logo: 'figures/specfem_2d-cover.jpg'\n";
+  }
   print FILE "\n";
   print FILE "# custom docs path\n";
   print FILE "docs_dir: ./USER_MANUAL\n";
