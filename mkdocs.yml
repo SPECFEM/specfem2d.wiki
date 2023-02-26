@@ -19,7 +19,9 @@ copyright: Copyright &copy; <a href="https://github.com/SPECFEM/specfem2d">SPECF
 
 # RTD hardcodes the theme to readthedocs, see: https://github.com/rtfd/readthedocs.org/issues/978
 # but bootstrap would be nicer...
-theme: readthedocs
+theme: 
+  name: readthedocs
+  logo: figures/specfem_2d-cover.jpg
 
 # custom docs path
 docs_dir: ./USER_MANUAL
@@ -32,10 +34,8 @@ extra_css:
 site_dir: ./site
 
 # 'Edit on Github' link
-edit_uri_template: wiki/USER_MANUAL/{path_noext}
-
-# logo
-logo: figures/specfem_2d-cover.jpg
+#edit_uri: 'wiki/USER_MANUAL/'
+edit_uri_template: 'wiki/USER_MANUAL/{path_noext}'
 
 #strict: true
 
