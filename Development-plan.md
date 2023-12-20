@@ -1,7 +1,7 @@
 # Development plan
 
 ## SPECFEM2D
-last update: December, 2022
+last update: December, 2023
 
 
 | Feature | Priority | Timeline | Status | Version |
@@ -14,6 +14,13 @@ last update: December, 2022
 
 
 ### Version history
+- version 8.1 (December 2023):<br>
+Hom Nath Gharti, Daniel Peter, Eduardo Valero Cano
+  * adds support for Q values in tomographic models
+  * updates GPU support, OpenMP and test workflows
+  * various code updates and improvements (noise simulations)
+
+
 - version 8.0 (December 2022):<br>
 Etienne Bachmann, Alexis Bottero, Bryant Chow, Paul Cristini, Rene Gassmoeller, Michael Gineste, Felix Halpaap, Dimitri Komatitsch, Matthieu Lefebvre, Qiancheng Liu, Qinya Liu, Zhaolun Liu, David Luet, Ryan Modrak, Christina Morency, Daniel Peter, Eric Rosenkrantz, Herurisa Rusmanugroho, Elliott Sales de Andrade, Eduardo Valero Cano, Zhinan Xie, Zhendong Zhang
   * various code improvements
