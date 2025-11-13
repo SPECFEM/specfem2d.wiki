@@ -18,7 +18,7 @@ How to use SPECFEM2D
 
 The first step in running a spectral-element simulation consists of constructing a high-quality mesh for the region under consideration. We provide two possibilities to do so: (1) relying on an external, hexahedral mesher, like Gmsh and CUBIT, or (2) using the provided, internal capabilities. To run the mesher, please edit the main input file `DATA/Par_file`, describing the setup of your simulation. Then type:
 
-        ./bin/xmeshfem2D
+      ./bin/xmeshfem2D
 
 to create the mesh, which will be stored in directory `OUTPUT_FILES/`. `xmeshfem2D` will output several files called `Database??????.bin`, one for each process. These files are required for running the solver in a subsequent step.
 
@@ -30,7 +30,7 @@ Notes about `DATA/Par_file` parameters
 
 The default `DATA/Par_file` provided in the root directory of the code contains detailed comments and should be almost self-explanatory (note that some of the older `DATA/Par_file` files provided in the `EXAMPLES` directory work fine but some of the comments they contain may be obsolete or even wrong; thus refer to the default `DATA/Par_file` instead for reliable explanations).
 
-If you need more details we do not have a detailed description of all the parameters for the 2D version in this manual but you can find useful information in the manuals of the 3D versions, since many parameters and the general philosophy is similar. They are available at [SPECFEM3D user manual](https://github.com/SPECFEM/specfem3d/tree/master/doc/USER_MANUAL).
+If you need more details we do not have a detailed description of all the parameters for the 2D version in this manual but you can find useful information in the manuals of the 3D versions, since many parameters and the general philosophy is similar. They are available at [SPECFEM3D Cartesian user manual](https://github.com/SPECFEM/specfem3d/tree/master/doc/USER_MANUAL).
 
 `NPROC`  
 If you have the code compiled with MPI support, you can specify the number of processes ($>1$) for the simulation to run on. Otherwise, this has to be set to 1 for a serial run. The mesher will use the partitioner specified by parameter `PARTITIONING_TYPE` to load-balance the mesh for multiple processes.
@@ -82,7 +82,9 @@ The parameter `MODEL` can also have other values specified than `default`. Possi
 
 - `ascii`: for reading in a single ASCII model file (`DATA/proc***_rho_vp_vs.dat`)
 
-- `binary` or `gll`: for reading in binary model files (`DATA/proc***_rho.bin`, `DATA/proc***_vp.bin`, `DATA/proc***_vs.bin`). In case attenuation is turned on for the simulation, it will also read in attenuation files (`DATA/proc***_Qmu.bin`, `DATA/proc***_Qkappa.bin`).
+- `binary` or `gll`: for reading in binary model files (`DATA/proc***_rho.bin`, `DATA/proc***_vp.bin`, `DATA/proc***_vs.bin`)
+
+  In case attenuation is turned on for the simulation, it will also read in attenuation files (`DATA/proc***_Qmu.bin`, `DATA/proc***_Qkappa.bin`)
 
 - `binary_voigt`: for reading in an anisotropic model specified by binary files (`DATA/proc***_rho.bin`, `DATA/proc***_c11.bin`, `DATA/proc***_c13.bin`, `DATA/proc***_c15.bin`, `DATA/proc***_c33.bin`, `DATA/proc***_c35.bin`, `DATA/proc***_c55.bin`)
 
@@ -103,7 +105,7 @@ is the file containing the coordinates ($x$ and $z$) of each node: number of nod
 is the number of the material for every element : an integer ranging from 1 to `nbmodels` on each line.
 
 `nummaterial_velocity_file`  
-specifies the material properties for each material of the `nbmodels` defined in the materials file. The material specification follows a format slightly different than the `nbmodels` section in the `Par_file`, but identical to the SPECFEM3D_Cartesian version where you can find more informations about it. Also, examples of such `nummaterial_velocity_file` files can be found in the `EXAMPLES/` folder and the format is described in more detail therein in the header of the files.
+specifies the material properties for each material of the `nbmodels` defined in the materials file. The material specification follows a format slightly different than the `nbmodels` section in the `Par_file`, but identical to the SPECFEM3D Cartesian version where you can find more informations about it. Also, examples of such `nummaterial_velocity_file` files can be found in the `EXAMPLES/meshing/` folder and the format is described in more detail therein in the header of the files.
 
 `free_surface_file`  
 is the file describing the edges forming the acoustic free surface: number of edges on the first line, then on each line: number of the element, number of nodes forming the free surface (1 for a point, 2 for an edge), the nodes forming the free surface for this element. If you do not want any free surface, just put 0 on the first line; you then get a rigid surface instead.
@@ -128,7 +130,7 @@ Note this only has an effect, if attenuation is turned on for the simulation, i.
 How to use Gmsh to generate an external mesh
 --------------------------------------------
 
-Gmsh [^1] is a 3D finite element grid generator which can be used for the generation of quadrangle and hexahedral meshes. It is therefore a good candidate for generating meshes which can be processed by SPECFEM2D. Only two modules of Gmsh are of interest for the SPECFEM2D users : the geometry and the mesh modules. An example is given in directory `EXAMPLES/Gmsh_example` which illustrates the generation of an external mesh using these two modules. The model that is considered consists of a homogeneous square containing two circles filled with a different material.
+Gmsh [^1] is a 3D finite element grid generator which can be used for the generation of quadrangle and hexahedral meshes. It is therefore a good candidate for generating meshes which can be processed by SPECFEM2D. Only two modules of Gmsh are of interest for the SPECFEM2D users : the geometry and the mesh modules. An example is given in directory `EXAMPLES/applications/meshing/Gmsh_example*` which illustrates the generation of an external mesh using these two modules. The model that is considered consists of a homogeneous square containing two circles filled with a different material.
 
 The geometry is generated by loading file `SqrCirc.geo` into Gmsh. The end of the `.geo` file contains several lines which are required in order to define the sides of the box and the media. This is done using the following conventions :
 
@@ -159,7 +161,7 @@ and, consequently, you will have to define a new medium numbered `3` in the `Par
 
 Then, a 2D mesh can be created and saved after selecting the appropriate options in Gmsh : `All quads` in `Subdivision algorithm` and `1` or `2` in `Element order` whether you want a 4 or 9 node mesh. This operation will generate a `SqrCirc.msh` file which must be processed to get all the files required by SPECFEM2D when using an external mesh (see previous section). This is done by running a python script called `LibGmsh2Specfem.py`, located in directory `utils/Gmsh`:
 
-        python LibGmsh2Specfem.py SqrCirc -t A -b A -r A -l A
+      python LibGmsh2Specfem.py SqrCirc -t A -b A -r A -l A
 
 Where the options `-t`, `-b`,` -r` and `-l` represent the different sides of the model (top, bottom, right and left) and can take the values `A` or `F` if the corresponding side is respectively absorbing or free. All boundaries are absorbing by default. The connections of the generated filenames to the filenames indicated in the previous section are :
 
@@ -178,21 +180,21 @@ In addition, four files like `free_surface_file` corresponding to the sides of t
 How to use Cubit/Trelis to generate an external mesh
 ----------------------------------------------------
 
-Trelis (that was known as Cubit) [^2] is a 2D/3D finite element grid generator distributed by Csimsoft which can be used for the generation of quadrangle and hexahedral meshes. Trelis has a convenient interface with Python (module cubit) which allows to create meshes from Python scripts. To get started with Cubit/Trelis we recommend you the step-by-step tutorials available at: <http://www.csimsoft.com/tutorials.jsp> Many powerful graphical tools are available, and very useful, but we will focus here on the command line functionalities and especially the Python interface which is the real force of Cubit/Trelis.
+Cubit (or Trelis) [^2] is a 2D/3D finite element grid generator distributed which can be used for the generation of quadrangle and hexahedral meshes. Cubit has a convenient interface with Python (module cubit) which allows to create meshes from Python scripts. To get started with Cubit/Trelis we recommend you the step-by-step tutorials available at: <https://coreform.com/coreform-cubit-tutorials/> Many powerful graphical tools are available, and very useful, but we will focus here on the command line functionalities and especially the Python interface which is the real force of Cubit/Trelis.
 
 To get started we recommend to the inpatients to open Cubit/Trelis and to click on the following symbol: ![image](figures/play_journal_file.png).<div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div>. Then select the files of type Python Files (\*.py) and play the following script:
 
-        utils/cubit2specfem2d/simplest2DexampleWithPmls.py
+      utils/cubit2specfem2d/simplest2DexampleWithPmls.py
 
 In the case you want to perform an axisymmetric simulation, we recommend you rather to play:
 
-        utils/cubit2specfem2d/simpleAxisym2dMesh.py
+      utils/cubit2specfem2d/simpleAxisym2dMesh.py
 
 It will create a simple mesh with PMLs. Then re-click on ![image](figures/play_journal_file.png) <div class="figcaption" style="text-align:justify;font-size:80%"><span style="color:#9A9A9A">Figure: image</span></div> and play:
 
-        utils/cubit2specfem2d/cubit2specfem2d.py
+      utils/cubit2specfem2d/cubit2specfem2d.py
 
-This script will create (in current directory) all the mesh files necessary for a SPECFEM2D simulation. Other commented examples are available. We particularly recommend you to look at the folder `EXAMPLES/paper_axisymmetry_example` beginning by reading the README available there. Read carefully the comments in these scripts, they are helpful. Another way to use Python together with Cubit/Trelis is to use the script tab. This tab is a real Python terminal that can be used to pass command line python instruction to Cubit/Trelis through the cubit module. In the case of the Script tab is not visible in the command line panel (at the bottom of the screen) do:
+This script will create (in current directory) all the mesh files necessary for a SPECFEM2D simulation. Other commented examples are available. We particularly recommend you to look at the folder `EXAMPLES/reproducible_study/Bottero2016_axisymmetry_example` beginning by reading the README available there. Read carefully the comments in these scripts, they are helpful. Another way to use Python together with Cubit/Trelis is to use the script tab. This tab is a real Python terminal that can be used to pass command line python instruction to Cubit/Trelis through the cubit module. In the case of the Script tab is not visible in the command line panel (at the bottom of the screen) do:
 
         Tools -> Options... -> Layout [-> Cubit Layout] -> Show script tab
 
@@ -202,15 +204,21 @@ This tab will allow you to play the scripts one line after another directly in C
 
 Beware, there are some (annoying) differences between cubit built-in Python and the actual Python langage:
 
-- `"aString" + ’anotherString’` can cause problems even after being stored: `a = "aString"` `b = a + ’anotherString’` Example which is not working:
+- `"aString" + ’anotherString’` can cause problems even after being stored:
 
-      pathToMeshDir = pathToSpecfem + 'EXAMPLES/paper_axisymmetry_example/MESH'
-      cubit.cmd('cd \"'+pathToMeshDir+'\"')
+        a = "aString"
+        b = a + 'anotherString'
 
-- No comments after double dots: Example which is not working:
+  Example that is not working:
 
-      if True: # Just a dummy comment
-          print "Ok!"
+        pathToMeshDir = pathToSpecfem + 'EXAMPLES/reproducible_study/Bottero2016_axisymmetry_example/'
+        pathToMeshDir = pathToMeshDir + 'MESH'
+        cubit.cmd('cd \"'+pathToMeshDir+'\"')
+
+- No comments after double dots: Example that is not working:
+
+        if True: # Just a dummy comment
+            print "Ok!"
 
   This example works without the comment.
 
@@ -220,7 +228,7 @@ Beware, there are some (annoying) differences between cubit built-in Python and 
 
 - No comments `""" """` at the beginning of a script
 
-And probably many others! Think about that before getting mad.
+And probably many others! Hopefully, this will be resolved in future.
 
 Notes about absorbing PMLs
 --------------------------
@@ -235,7 +243,7 @@ If you use CPML, an additional file listing the CPML elements is needed. Its fir
 
 Definition of flags for CPML elements
 
-In order to see how to add PML layers to a mesh / model created with an external mesher such as Gmsh, see the examples in directory `EXAMPLES/CPML_absorbing_layers`.
+In order to see how to add PML layers to a mesh / model created with an external mesher such as Gmsh, see the examples in directory `EXAMPLES/applications/meshing/Gmsh_example_CPML_MPI`.
 
 If you use PML, the mesh elements that belong to the PML layers can be acoustic or elastic, but not viscoelastic nor poroelastic. Then, when defining your model, you should define these absorbing elements as either acoustic or elastic. If you forget to do that, the code will fix the problem by automatically converting the viscoelastic or poroelastic PML elements to elastic. This means that strictly speaking the PML layer will not be perfectly matched any more, since the physical model will change from viscoelastic or poroelastic to elastic at the entrance of the PML, but in practice this is sufficient and produces only tiny / negligible spurious reflections.
 
@@ -270,13 +278,13 @@ Controlling the quality of an external mesh
 
 To examine the quality of the elements in your externally build mesh, type
 
-        ./bin/xcheck_quality_external_mesh
+      ./bin/xcheck_quality_external_mesh
 
 (and answer "3" to the first question asked). This code will tell you which element in the whole mesh has the worst quality (maximum skewness, i.e. maximum deformation of the element angles) and it should be enough to modify this element with the external software package used for the meshing, and to repeat the operation until the maximum skewness of the whole mesh is less or equal to about 0.75 (above is dangerous: from 0.75 to 0.80 could still work, but if there is a single element above 0.80 the mesh should be improved).
 
 The code also shows a histogram of 20 classes of skewness which tells how many element are above the skewness = 0.75, and to which percentage of the total this amounts. To see this histogram, you could type:
 
-        gnuplot plot_mesh_quality_histogram.gnu
+      gnuplot plot_mesh_quality_histogram.gnu
 
 This tool is useful to estimate the mesh quality and to see it evolve along the successive corrections.
 
@@ -285,7 +293,7 @@ Controlling how the mesh samples the wave field
 
 To examine (using Gnuplot) how the mesh samples the wave field, type
 
-        gnuplot plot_points_per_wavelength_histogram.gnu
+      gnuplot plot_points_per_wavelength_histogram.gnu
 
 and also check the following histogram printed on the screen or in the output file:
 
@@ -300,10 +308,10 @@ If you see that you have a significant number of mesh elements below the thresho
 
 [^1]: freely available at the following address : <http://gmsh.info/>
 
-[^2]: available at <http://www.csimsoft.com/>
+[^2]: available at <https://coreform.com>
 
 -----
 > This documentation has been automatically generated by [pandoc](http://www.pandoc.org)
 > based on the User manual (LaTeX version) in folder doc/USER_MANUAL/
-> (Aug 26, 2024)
+> (Nov 13, 2025)
 

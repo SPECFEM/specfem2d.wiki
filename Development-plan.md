@@ -65,7 +65,7 @@ compiler: GCC, Intel (v13.0), CUDA (v5.5)
   - simple_topography_and_also_a_simple_fluid_layer
   - axisymmetric_case_AXISYM_option
   - fluid_solid_external_mesh
-  - LuoYang_fluid_solid_kernel
+  - fluid_solid_kernel
 
 
 [**Travis-CI**](https://app.travis-ci.org/github/SPECFEM/specfem2d)<br>
